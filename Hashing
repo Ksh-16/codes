@@ -1,0 +1,100 @@
+
+#include <stdio.h>
+
+#define SIZE 10
+
+// Display hash table
+void showTable(int t[]) {
+    int i;
+
+    for (i = 0; i < SIZE; i++) {
+        printf("[%d] ", i);
+
+        if (t[i] == -1) {
+            printf("empty\n");
+        } else {
+            printf("%d\n", t[i]);
+        }
+    }
+}
+
+int main() {
+
+    int keys[] = {2341, 4324, 2389, 430, 22, 397, 3920};
+    int n = 7;
+    int i, k, h, index, placed;
+
+    // (a) Linear Probing
+    int lin[SIZE];
+
+    for (i = 0; i < SIZE; i++) {
+        lin[i] = -1;
+    }
+
+    printf("--- Linear Probing ---\n");
+
+    for (k = 0; k < n; k++) {
+
+        h = keys[k] % SIZE;
+        placed = 0;
+
+        for (i = 0; i < SIZE; i++) {
+
+            index = (h + i) % SIZE;
+
+            if (lin[index] == -1) {
+                lin[index] = keys[k];
+                placed = 1;
+                break;
+            }
+        }
+
+        if (placed) {
+            printf("%d : h=%d -> placed at %d\n",
+                   keys[k], h, index);
+        } else {
+            printf("%d : Hash table is full\n", keys[k]);
+        }
+    }
+
+    printf("\nFinal Linear Probing Table:\n");
+    showTable(lin);
+
+    // (b) Quadratic Probing
+    int quad[SIZE];
+
+    for (i = 0; i < SIZE; i++) {
+        quad[i] = -1;
+    }
+
+    printf("\n--- Quadratic Probing ---\n");
+
+    for (k = 0; k < n; k++) {
+
+        h = keys[k] % SIZE;
+        placed = 0;
+
+        for (i = 0; i < SIZE; i++) {
+
+            index = (h + i * i) % SIZE;
+
+            if (quad[index] == -1) {
+                quad[index] = keys[k];
+                placed = 1;
+                break;
+            }
+        }
+
+        if (placed) {
+            printf("%d : h=%d -> placed at %d\n",
+                   keys[k], h, index);
+        } else {
+            printf("%d : No empty slot found\n", keys[k]);
+        }
+    }
+
+    printf("\nFinal Quadratic Probing Table:\n");
+    showTable(quad);
+
+    return 0;
+}

@@ -1,0 +1,76 @@
+
+#include <stdio.h>
+
+int main() {
+    int n = 6;
+    int matrix[7][7] = {0};
+
+    // Edges: {source, destination, weight}
+    int edges[9][3] = {
+        {1, 2, 7}, {1, 3, 8}, {2, 3, 3},
+        {2, 5, 6}, {3, 5, 4}, {3, 4, 3},
+        {4, 5, 2}, {5, 6, 5}, {4, 6, 2}
+    };
+
+    // Adjacency list using arrays
+    int neighbour[7][7];
+    int weight[7][7];
+    int degree[7] = {0};
+
+    int i, j, u, v, w;
+
+    // Initialize adjacency matrix and list
+    for (i = 0; i < 9; i++) {
+        u = edges[i][0];
+        v = edges[i][1];
+        w = edges[i][2];
+
+        // Undirected graph
+        matrix[u][v] = w;
+        matrix[v][u] = w;
+
+        // Add edge to adjacency list
+        neighbour[u][degree[u]] = v;
+        weight[u][degree[u]] = w;
+        degree[u]++;
+
+        neighbour[v][degree[v]] = u;
+        weight[v][degree[v]] = w;
+        degree[v]++;
+    }
+
+    // Display adjacency matrix
+    printf("Adjacency Matrix:\n\n");
+
+    printf("   ");
+    for (j = 1; j <= n; j++) {
+        printf("%d  ", j);
+    }
+
+    printf("\n----------------------\n");
+
+    for (i = 1; i <= n; i++) {
+        printf("%d |", i);
+
+        for (j = 1; j <= n; j++) {
+            printf("%d  ", matrix[i][j]);
+        }
+
+        printf("\n");
+    }
+
+    // Display adjacency list
+    printf("\nAdjacency List (vertex -> neighbour(weight)):\n\n");
+
+    for (i = 1; i <= n; i++) {
+        printf("%d -> ", i);
+
+        for (j = 0; j < degree[i]; j++) {
+            printf("%d(%d) ", neighbour[i][j], weight[i][j]);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}

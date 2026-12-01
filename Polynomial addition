@@ -1,0 +1,159 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure of a polynomial node
+struct node {
+    int coeff;
+    int exp;
+    struct node *next;
+};
+
+// Create a new node
+struct node* createNode(int coeff, int exp) {
+
+    struct node* newNode =
+        (struct node*)malloc(sizeof(struct node));
+
+    newNode->coeff = coeff;
+    newNode->exp = exp;
+    newNode->next = NULL;
+
+    return newNode;
+}
+
+// Insert a term at the end
+struct node* insert(struct node* head, int coeff, int exp) {
+
+    struct node* newNode = createNode(coeff, exp);
+
+    if (head == NULL) {
+        return newNode;
+    }
+
+    struct node* temp = head;
+
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+
+    temp->next = newNode;
+
+    return head;
+}
+
+// Display polynomial
+void display(struct node* head) {
+
+    if (head == NULL) {
+        printf("0");
+        return;
+    }
+
+    struct node* temp = head;
+
+    while (temp != NULL) {
+
+        printf("%dx^%d", temp->coeff, temp->exp);
+
+        if (temp->next != NULL) {
+            printf(" + ");
+        }
+
+        temp = temp->next;
+    }
+
+    printf("\n");
+}
+
+// Add two polynomials
+struct node* addPolynomial(struct node* p1, struct node* p2) {
+
+    struct node* result = NULL;
+
+    while (p1 != NULL && p2 != NULL) {
+
+        if (p1->exp == p2->exp) {
+
+            int sum = p1->coeff + p2->coeff;
+
+            if (sum != 0) {
+                result = insert(result, sum, p1->exp);
+            }
+
+            p1 = p1->next;
+            p2 = p2->next;
+        }
+
+        else if (p1->exp > p2->exp) {
+
+            result = insert(result, p1->coeff, p1->exp);
+            p1 = p1->next;
+        }
+
+        else {
+
+            result = insert(result, p2->coeff, p2->exp);
+            p2 = p2->next;
+        }
+    }
+
+    // Copy remaining terms of first polynomial
+    while (p1 != NULL) {
+
+        result = insert(result, p1->coeff, p1->exp);
+        p1 = p1->next;
+    }
+
+    // Copy remaining terms of second polynomial
+    while (p2 != NULL) {
+
+        result = insert(result, p2->coeff, p2->exp);
+        p2 = p2->next;
+    }
+
+    return result;
+}
+
+// Main function
+int main() {
+
+    struct node *p1 = NULL, *p2 = NULL, *sum = NULL;
+
+    int n, coeff, exp, i;
+
+    printf("Enter number of terms in first polynomial: ");
+    scanf("%d", &n);
+
+    printf("Enter coefficient and exponent in descending exponent order:\n");
+
+    for (i = 0; i < n; i++) {
+
+        scanf("%d%d", &coeff, &exp);
+        p1 = insert(p1, coeff, exp);
+    }
+
+    printf("\nEnter number of terms in second polynomial: ");
+    scanf("%d", &n);
+
+    printf("Enter coefficient and exponent in descending exponent order:\n");
+
+    for (i = 0; i < n; i++) {
+
+        scanf("%d%d", &coeff, &exp);
+        p2 = insert(p2, coeff, exp);
+    }
+
+    printf("\nFirst Polynomial: ");
+    display(p1);
+
+    printf("Second Polynomial: ");
+    display(p2);
+
+    sum = addPolynomial(p1, p2);
+
+    printf("\nResultant Polynomial: ");
+    display(sum);
+
+    return 0;
+}
