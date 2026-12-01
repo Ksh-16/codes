@@ -1,0 +1,152 @@
+
+#include <stdio.h>
+#define MAX 10
+
+int arr[MAX];
+int top1 = -1;
+int top2 = MAX;
+
+// PUSH in Stack 1
+void push1() {
+    int value;
+
+    if (top1 + 1 == top2) {
+        printf("Stack Overflow!\n");
+    }
+    else {
+        printf("Enter the value: ");
+        scanf("%d", &value);
+
+        top1++;
+        arr[top1] = value;
+
+        printf("%d pushed into Stack 1.\n", value);
+    }
+}
+
+// PUSH in Stack 2
+void push2() {
+    int value;
+
+    if (top1 + 1 == top2) {
+        printf("Stack Overflow!\n");
+    }
+    else {
+        printf("Enter the value: ");
+        scanf("%d", &value);
+
+        top2--;
+        arr[top2] = value;
+
+        printf("%d pushed into Stack 2.\n", value);
+    }
+}
+
+// POP from Stack 1
+void pop1() {
+    if (top1 == -1) {
+        printf("Stack 1 Underflow!\n");
+    }
+    else {
+        printf("Deleted element: %d\n", arr[top1]);
+        top1--;
+    }
+}
+
+// POP from Stack 2
+void pop2() {
+    if (top2 == MAX) {
+        printf("Stack 2 Underflow!\n");
+    }
+    else {
+        printf("Deleted element: %d\n", arr[top2]);
+        top2++;
+    }
+}
+
+// DISPLAY Stack 1
+void display1() {
+    int i;
+
+    if (top1 == -1) {
+        printf("Stack 1 is Empty!\n");
+    }
+    else {
+        printf("Stack 1 elements:\n");
+
+        for (i = top1; i >= 0; i--) {
+            printf("%d\n", arr[i]);
+        }
+    }
+}
+
+// DISPLAY Stack 2
+void display2() {
+    int i;
+
+    if (top2 == MAX) {
+        printf("Stack 2 is Empty!\n");
+    }
+    else {
+        printf("Stack 2 elements:\n");
+
+        for (i = top2; i < MAX; i++) {
+            printf("%d\n", arr[i]);
+        }
+    }
+}
+
+// MAIN FUNCTION
+int main() {
+    int choice;
+
+    do {
+        printf("\n--- TWO SIDED STACK ---\n");
+        printf("1. PUSH Stack 1\n");
+        printf("2. PUSH Stack 2\n");
+        printf("3. POP Stack 1\n");
+        printf("4. POP Stack 2\n");
+        printf("5. DISPLAY Stack 1\n");
+        printf("6. DISPLAY Stack 2\n");
+        printf("7. EXIT\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                push1();
+                break;
+
+            case 2:
+                push2();
+                break;
+
+            case 3:
+                pop1();
+                break;
+
+            case 4:
+                pop2();
+                break;
+
+            case 5:
+                display1();
+                break;
+
+            case 6:
+                display2();
+                break;
+
+            case 7:
+                printf("Exiting program...\n");
+                break;
+
+            default:
+                printf("Invalid Choice!\n");
+        }
+
+    } while(choice != 7);
+
+    return 0;
+}

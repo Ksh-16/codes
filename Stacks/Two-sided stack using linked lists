@@ -1,0 +1,184 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure of a node
+struct node {
+    int data;
+    struct node *next;
+};
+
+// Two separate TOP pointers
+struct node *top1 = NULL;
+struct node *top2 = NULL;
+
+// PUSH in Stack 1
+void push1() {
+    struct node *newnode;
+    int value;
+
+    newnode = (struct node*)malloc(sizeof(struct node));
+
+    if (newnode == NULL) {
+        printf("Memory Overflow!\n");
+        return;
+    }
+
+    printf("Enter the value: ");
+    scanf("%d", &value);
+
+    newnode->data = value;
+    newnode->next = top1;
+    top1 = newnode;
+
+    printf("%d pushed into Stack 1.\n", value);
+}
+
+// PUSH in Stack 2
+void push2() {
+    struct node *newnode;
+    int value;
+
+    newnode = (struct node*)malloc(sizeof(struct node));
+
+    if (newnode == NULL) {
+        printf("Memory Overflow!\n");
+        return;
+    }
+
+    printf("Enter the value: ");
+    scanf("%d", &value);
+
+    newnode->data = value;
+    newnode->next = top2;
+    top2 = newnode;
+
+    printf("%d pushed into Stack 2.\n", value);
+}
+
+// POP from Stack 1
+void pop1() {
+    struct node *temp;
+
+    if (top1 == NULL) {
+        printf("Stack 1 Underflow!\n");
+    }
+    else {
+        temp = top1;
+
+        printf("Deleted element: %d\n", top1->data);
+
+        top1 = top1->next;
+        free(temp);
+    }
+}
+
+// POP from Stack 2
+void pop2() {
+    struct node *temp;
+
+    if (top2 == NULL) {
+        printf("Stack 2 Underflow!\n");
+    }
+    else {
+        temp = top2;
+
+        printf("Deleted element: %d\n", top2->data);
+
+        top2 = top2->next;
+        free(temp);
+    }
+}
+
+// DISPLAY Stack 1
+void display1() {
+    struct node *temp;
+
+    if (top1 == NULL) {
+        printf("Stack 1 is Empty!\n");
+    }
+    else {
+        temp = top1;
+
+        printf("Stack 1 elements:\n");
+
+        while (temp != NULL) {
+            printf("%d\n", temp->data);
+            temp = temp->next;
+        }
+    }
+}
+
+// DISPLAY Stack 2
+void display2() {
+    struct node *temp;
+
+    if (top2 == NULL) {
+        printf("Stack 2 is Empty!\n");
+    }
+    else {
+        temp = top2;
+
+        printf("Stack 2 elements:\n");
+
+        while (temp != NULL) {
+            printf("%d\n", temp->data);
+            temp = temp->next;
+        }
+    }
+}
+
+// MAIN FUNCTION
+int main() {
+    int choice;
+
+    do {
+        printf("\n--- TWO SIDED STACK ---\n");
+        printf("1. PUSH Stack 1\n");
+        printf("2. PUSH Stack 2\n");
+        printf("3. POP Stack 1\n");
+        printf("4. POP Stack 2\n");
+        printf("5. DISPLAY Stack 1\n");
+        printf("6. DISPLAY Stack 2\n");
+        printf("7. EXIT\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                push1();
+                break;
+
+            case 2:
+                push2();
+                break;
+
+            case 3:
+                pop1();
+                break;
+
+            case 4:
+                pop2();
+                break;
+
+            case 5:
+                display1();
+                break;
+
+            case 6:
+                display2();
+                break;
+
+            case 7:
+                printf("Exiting program...\n");
+                break;
+
+            default:
+                printf("Invalid Choice!\n");
+        }
+
+    } while(choice != 7);
+
+    return 0;
+}
