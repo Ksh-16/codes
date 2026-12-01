@@ -1,0 +1,347 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure of a node
+struct node {
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+
+struct node *head = NULL;
+struct node *tail = NULL;
+
+// Create a new node
+struct node* createNode(int value) {
+
+    struct node *newNode =
+        (struct node*)malloc(sizeof(struct node));
+
+    newNode->data = value;
+    newNode->prev = NULL;
+    newNode->next = NULL;
+
+    return newNode;
+}
+
+// Clear the existing linked list
+void clearList() {
+
+    struct node *temp = head;
+
+    while (temp != NULL) {
+        struct node *nextNode = temp->next;
+        free(temp);
+        temp = nextNode;
+    }
+
+    head = NULL;
+    tail = NULL;
+}
+
+// Create a doubly linked list
+void create() {
+
+    int n, value, i;
+
+    clearList();
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    if (n <= 0) {
+        printf("Invalid number of nodes!\n");
+        return;
+    }
+
+    for (i = 0; i < n; i++) {
+
+        printf("Enter data: ");
+        scanf("%d", &value);
+
+        struct node *newNode = createNode(value);
+
+        if (head == NULL) {
+            head = newNode;
+            tail = newNode;
+        }
+        else {
+            tail->next = newNode;
+            newNode->prev = tail;
+            tail = newNode;
+        }
+    }
+
+    printf("Doubly linked list created successfully!\n");
+}
+
+// Insert a node at the end
+void insert() {
+
+    int value;
+
+    printf("Enter value to insert: ");
+    scanf("%d", &value);
+
+    struct node *newNode = createNode(value);
+
+    if (head == NULL) {
+        head = newNode;
+        tail = newNode;
+    }
+    else {
+        tail->next = newNode;
+        newNode->prev = tail;
+        tail = newNode;
+    }
+
+    printf("Node inserted successfully!\n");
+}
+
+// Insert before a given value
+void insertBefore() {
+
+    int key, value;
+
+    printf("Enter value before which to insert: ");
+    scanf("%d", &key);
+
+    printf("Enter new value: ");
+    scanf("%d", &value);
+
+    struct node *temp = head;
+
+    while (temp != NULL && temp->data != key) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        printf("Value not found!\n");
+        return;
+    }
+
+    struct node *newNode = createNode(value);
+
+    newNode->next = temp;
+    newNode->prev = temp->prev;
+
+    if (temp == head) {
+        head = newNode;
+    }
+    else {
+        temp->prev->next = newNode;
+    }
+
+    temp->prev = newNode;
+
+    printf("Node inserted successfully!\n");
+}
+
+// Insert after a given value
+void insertAfter() {
+
+    int key, value;
+
+    printf("Enter value after which to insert: ");
+    scanf("%d", &key);
+
+    printf("Enter new value: ");
+    scanf("%d", &value);
+
+    struct node *temp = head;
+
+    while (temp != NULL && temp->data != key) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        printf("Value not found!\n");
+        return;
+    }
+
+    struct node *newNode = createNode(value);
+
+    newNode->prev = temp;
+    newNode->next = temp->next;
+
+    if (temp == tail) {
+        tail = newNode;
+    }
+    else {
+        temp->next->prev = newNode;
+    }
+
+    temp->next = newNode;
+
+    printf("Node inserted successfully!\n");
+}
+
+// Delete a node by value
+void deleteNode() {
+
+    int key;
+
+    printf("Enter value to delete: ");
+    scanf("%d", &key);
+
+    struct node *temp = head;
+
+    while (temp != NULL && temp->data != key) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        printf("Value not found!\n");
+        return;
+    }
+
+    if (temp == head) {
+        head = temp->next;
+    }
+    else {
+        temp->prev->next = temp->next;
+    }
+
+    if (temp == tail) {
+        tail = temp->prev;
+    }
+    else {
+        temp->next->prev = temp->prev;
+    }
+
+    free(temp);
+
+    printf("Node deleted successfully!\n");
+}
+
+// Search for an element
+void search() {
+
+    int key, position = 1;
+
+    printf("Enter value to search: ");
+    scanf("%d", &key);
+
+    struct node *temp = head;
+
+    while (temp != NULL) {
+
+        if (temp->data == key) {
+            printf("Element found at position %d\n", position);
+            return;
+        }
+
+        temp = temp->next;
+        position++;
+    }
+
+    printf("Element not found!\n");
+}
+
+// Print the linked list in forward direction
+void print() {
+
+    if (head == NULL) {
+        printf("Linked list is empty!\n");
+        return;
+    }
+
+    struct node *temp = head;
+
+    printf("Forward Direction: NULL <-> ");
+
+    while (temp != NULL) {
+        printf("%d <-> ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("NULL\n");
+}
+
+// Print the linked list in backward direction
+void printReverse() {
+
+    if (tail == NULL) {
+        printf("Linked list is empty!\n");
+        return;
+    }
+
+    struct node *temp = tail;
+
+    printf("Backward Direction: NULL <-> ");
+
+    while (temp != NULL) {
+        printf("%d <-> ", temp->data);
+        temp = temp->prev;
+    }
+
+    printf("NULL\n");
+}
+
+// Main function
+int main() {
+
+    int choice;
+
+    while (1) {
+
+        printf("\n\n--- DOUBLY LINKED LIST ---");
+        printf("\n1. Create");
+        printf("\n2. Insert");
+        printf("\n3. Insert Before");
+        printf("\n4. Insert After");
+        printf("\n5. Delete");
+        printf("\n6. Search");
+        printf("\n7. Print");
+        printf("\n8. Print Reverse");
+        printf("\n9. Exit");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+            case 1:
+                create();
+                break;
+
+            case 2:
+                insert();
+                break;
+
+            case 3:
+                insertBefore();
+                break;
+
+            case 4:
+                insertAfter();
+                break;
+
+            case 5:
+                deleteNode();
+                break;
+
+            case 6:
+                search();
+                break;
+
+            case 7:
+                print();
+                break;
+
+            case 8:
+                printReverse();
+                break;
+
+            case 9:
+                clearList();
+                exit(0);
+
+            default:
+                printf("Invalid choice!");
+        }
+    }
+
+    return 0;
+}
